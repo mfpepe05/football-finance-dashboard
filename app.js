@@ -7,7 +7,7 @@ const clubs = CLUBS.map(c => ({
 }));
 
 const STREAMS = [
-  { key: "broadcast", label: "Broadcasting (TV)", color: "var(--broadcast)" },
+  { key: "broadcast", label: "Broadcasting (TV & prize money)", color: "var(--broadcast)" },
   { key: "matchday", label: "Matchday (tickets)", color: "var(--matchday)" },
   { key: "commercial", label: "Commercial (sponsors, shirts)", color: "var(--commercial)" },
 ];
@@ -71,7 +71,7 @@ function showTooltip(event, club) {
   tooltip.append(
     title,
     el("div", null, "Revenue: " + fmtMoney(club.revenue)),
-    el("div", null, "TV " + fmtMoney(club.broadcast) + " · Matchday " + fmtMoney(club.matchday) + " · Commercial " + fmtMoney(club.commercial)),
+    el("div", null, "TV & prizes " + fmtMoney(club.broadcast) + " · Matchday " + fmtMoney(club.matchday) + " · Commercial " + fmtMoney(club.commercial)),
     el("div", null, "Player wages: " + fmtMoney(club.wages) + " (" + fmtPct(club.ratio) + " of revenue)"),
     el("div", null, "Profit / loss: " + fmtProfit(club.profit)),
     el("div", "hint", "Click for full breakdown"),
@@ -118,7 +118,7 @@ const METRICS = {
   },
   mix: {
     title: "Revenue mix",
-    note: "Revenue split into its three sources. Commercial income (sponsors, shirts, tours) is the biggest earner for the richest clubs.",
+    note: "Revenue split into its three sources. Broadcasting includes league TV money and prize money from UEFA competitions. Commercial income (sponsors, shirts, tours) is the biggest earner for the richest clubs.",
     value: c => c.revenue, fmt: fmtMoney, stacked: true,
   },
   wages: {
@@ -407,7 +407,7 @@ function openClub(club) {
   ranks.innerHTML = "";
   const rankRows = [
     ["Revenue", rankOf(club, "revenue")],
-    ["Broadcasting income", rankOf(club, "broadcast")],
+    ["Broadcasting & prize money", rankOf(club, "broadcast")],
     ["Matchday income", rankOf(club, "matchday")],
     ["Commercial income", rankOf(club, "commercial")],
     ["Player wage bill", rankOf(club, "wages")],
