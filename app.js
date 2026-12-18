@@ -359,7 +359,9 @@ function openClub(club) {
   document.getElementById("club-mix-note").textContent =
     "Biggest source: " + biggest.label.split(" (")[0].toLowerCase() + ", at " + fmtPct(club[biggest.key] / club.revenue) +
     " of revenue (top-20 average " + fmtPct(avgShare[biggest.key]) + ", " +
-    (diff >= 0 ? Math.round(diff * 100) + " points above" : Math.round(-diff * 100) + " points below") + ").";
+    (diff >= 0 ? Math.round(diff * 100) + " points above" : Math.round(-diff * 100) + " points below") + "). " +
+    "Transfer fees received are not counted as revenue: like Deloitte, we show only the money a club earns from " +
+    "running the club. Profit from selling players is included in the profit/loss figure instead.";
 
   // Where €100 goes
   const split = document.getElementById("club-split");
