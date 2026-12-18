@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Football Club Finances 2024/25</title>
-  <meta name="description" content="Revenue, wage bills and wage-to-revenue ratios for Europe's 20 richest football clubs in 2024/25.">
+  <meta name="description" content="Revenue, revenue mix, wage bills, profit and key transfers for Europe's 20 richest football clubs in 2024/25.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1>Football Club Finances 2024/25</h1>
-    <p class="subtitle">How much Europe's 20 richest clubs earn, and how much of it goes on player wages.</p>
+    <p class="subtitle">How Europe's 20 richest clubs make their money, what they spend on players, and whether they end the year in profit. Click any club for its full breakdown.</p>
   </header>
 
   <main>
@@ -21,17 +21,20 @@
         <h2 id="chart-title">Revenue</h2>
         <div class="tabs" role="tablist" aria-label="Choose a measure">
           <button role="tab" data-metric="revenue" aria-selected="true">Revenue</button>
+          <button role="tab" data-metric="mix" aria-selected="false">Revenue mix</button>
           <button role="tab" data-metric="wages" aria-selected="false">Player wages</button>
           <button role="tab" data-metric="ratio" aria-selected="false">Wages ÷ revenue</button>
+          <button role="tab" data-metric="profit" aria-selected="false">Profit / loss</button>
         </div>
       </div>
       <p class="chart-note" id="chart-note"></p>
+      <div class="legend" id="legend"></div>
       <div class="chart" id="chart"></div>
     </section>
 
     <section class="card">
       <h2>All the numbers</h2>
-      <p class="chart-note">Click a column heading to sort.</p>
+      <p class="chart-note">Click a column heading to sort, or a club to open its breakdown.</p>
       <div class="table-wrap">
         <table id="table">
           <thead>
@@ -39,9 +42,11 @@
               <th data-key="rank" class="num">Rank</th>
               <th data-key="name">Club</th>
               <th data-key="country">Country</th>
-              <th data-key="revenue" class="num">Revenue (€m)</th>
-              <th data-key="wages" class="num">Player wages (€m)</th>
+              <th data-key="revenue" class="num">Revenue</th>
+              <th data-key="commercialShare" class="num">Commercial %</th>
+              <th data-key="wages" class="num">Player wages</th>
               <th data-key="ratio" class="num">Wages ÷ revenue</th>
+              <th data-key="profit" class="num">Profit / loss</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -52,10 +57,10 @@
     <section class="card sources">
       <h2>Sources and caveats</h2>
       <ul>
-        <li><strong>Revenue:</strong> <a href="https://www.deloitte.com/uk/en/services/financial-advisory/analysis/deloitte-football-money-league.html">Deloitte Football Money League 2026</a>, covering the 2024/25 season, published 22 January 2026.</li>
-        <li><strong>Player wages:</strong> estimates by <a href="https://www.capology.com/">Capology</a>, published on <a href="https://fbref.com/en/comps/Big5/wages/Big-5-European-Leagues-Wages">FBref</a> and compiled by <a href="https://www.planetfootball.com/stats-tables/europe-2024-25-wage-bills-every-club-major-leagues-ranked-outlay-annual">Planet Football</a>.</li>
-        <li>The wage figures cover estimated player salaries only. A club's official "staff costs" also include bonuses, coaches and other employees, so the real wage-to-revenue ratios are higher than shown here. UEFA's guideline is to keep squad costs below 70% of revenue.</li>
-        <li>Capology only covers the big five leagues, so Benfica has no wage estimate.</li>
+        <li><strong>Revenue and revenue mix:</strong> <a href="https://www.deloitte.com/uk/en/services/financial-advisory/analysis/deloitte-football-money-league.html">Deloitte Football Money League 2026</a>, covering the 2024/25 season, published 22 January 2026.</li>
+        <li><strong>Player wages:</strong> estimates by <a href="https://www.capology.com/">Capology</a>, published on <a href="https://fbref.com/en/comps/Big5/wages/Big-5-European-Leagues-Wages">FBref</a> and compiled by <a href="https://www.planetfootball.com/stats-tables/europe-2024-25-wage-bills-every-club-major-leagues-ranked-outlay-annual">Planet Football</a>. These cover player salaries only. A club's official "staff costs" also include bonuses, coaches and other employees, so real wage ratios are higher. Capology covers only the big five leagues, so Benfica has no estimate.</li>
+        <li><strong>Profit / loss:</strong> net result after tax from each club's 2024/25 accounts or reporting on them, for example <a href="https://www.sportspro.com/analysis/finance-investment/premier-league-club-finances-2024-25-profit-losses-revenue-chelsea/">SportsPro</a> for Premier League clubs. Pound figures are converted at £1 = €1.19. VfB Stuttgart reports by calendar year, so its figure is for 2024. Clubs use different accounting rules, so treat comparisons as a guide.</li>
+        <li><strong>Transfers:</strong> the biggest reported fee paid and received between July 2024 and February 2025, loans excluded, from each club's 2024–25 season page on Wikipedia. Fees are shown in the currency reported and usually exclude add-ons.</li>
       </ul>
     </section>
   </main>
@@ -65,6 +70,47 @@
   </footer>
 
   <div class="tooltip" id="tooltip" role="status" hidden></div>
+
+  <dialog id="club-dialog" aria-labelledby="club-name">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-kicker" id="club-kicker"></p>
+        <h2 id="club-name"></h2>
+      </div>
+      <div class="dialog-nav">
+        <button type="button" id="club-prev" aria-label="Previous club">‹</button>
+        <button type="button" id="club-next" aria-label="Next club">›</button>
+        <button type="button" id="club-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="club-tiles" id="club-tiles"></div>
+    <div class="club-grid">
+      <section class="club-box">
+        <h3>Where the money comes from</h3>
+        <div class="donut-wrap">
+          <svg id="club-donut" viewBox="0 0 120 120" role="img"></svg>
+          <ul class="donut-legend" id="club-mix"></ul>
+        </div>
+        <p class="club-note" id="club-mix-note"></p>
+      </section>
+      <section class="club-box">
+        <h3>Where €100 of revenue goes</h3>
+        <div class="split-bar" id="club-split"></div>
+        <ul class="split-legend" id="club-split-legend"></ul>
+        <p class="club-note" id="club-split-note"></p>
+      </section>
+      <section class="club-box">
+        <h3>Biggest transfers, 2024/25</h3>
+        <div class="transfer" id="club-signing"></div>
+        <div class="transfer" id="club-sale"></div>
+      </section>
+      <section class="club-box">
+        <h3>How it ranks among the top 20</h3>
+        <ul class="ranks" id="club-ranks"></ul>
+      </section>
+    </div>
+    <p class="club-note" id="club-source"></p>
+  </dialog>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
