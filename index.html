@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Club Finances 2024/25</title>
+  <meta name="description" content="Revenue, wage bills and wage-to-revenue ratios for Europe's 20 richest football clubs in 2024/25.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Football Club Finances 2024/25</h1>
+    <p class="subtitle">How much Europe's 20 richest clubs earn, and how much of it goes on player wages.</p>
+  </header>
+
+  <main>
+    <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="chart-title">Revenue</h2>
+        <div class="tabs" role="tablist" aria-label="Choose a measure">
+          <button role="tab" data-metric="revenue" aria-selected="true">Revenue</button>
+          <button role="tab" data-metric="wages" aria-selected="false">Player wages</button>
+          <button role="tab" data-metric="ratio" aria-selected="false">Wages ÷ revenue</button>
+        </div>
+      </div>
+      <p class="chart-note" id="chart-note"></p>
+      <div class="chart" id="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>All the numbers</h2>
+      <p class="chart-note">Click a column heading to sort.</p>
+      <div class="table-wrap">
+        <table id="table">
+          <thead>
+            <tr>
+              <th data-key="rank" class="num">Rank</th>
+              <th data-key="name">Club</th>
+              <th data-key="country">Country</th>
+              <th data-key="revenue" class="num">Revenue (€m)</th>
+              <th data-key="wages" class="num">Player wages (€m)</th>
+              <th data-key="ratio" class="num">Wages ÷ revenue</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card sources">
+      <h2>Sources and caveats</h2>
+      <ul>
+        <li><strong>Revenue:</strong> <a href="https://www.deloitte.com/uk/en/services/financial-advisory/analysis/deloitte-football-money-league.html">Deloitte Football Money League 2026</a>, covering the 2024/25 season, published 22 January 2026.</li>
+        <li><strong>Player wages:</strong> estimates by <a href="https://www.capology.com/">Capology</a>, published on <a href="https://fbref.com/en/comps/Big5/wages/Big-5-European-Leagues-Wages">FBref</a> and compiled by <a href="https://www.planetfootball.com/stats-tables/europe-2024-25-wage-bills-every-club-major-leagues-ranked-outlay-annual">Planet Football</a>.</li>
+        <li>The wage figures cover estimated player salaries only. A club's official "staff costs" also include bonuses, coaches and other employees, so the real wage-to-revenue ratios are higher than shown here. UEFA's guideline is to keep squad costs below 70% of revenue.</li>
+        <li>Capology only covers the big five leagues, so Benfica has no wage estimate.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>A learning project built with Claude Code and hosted on GitHub Pages.</p>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
